@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Instrumen Akreditasi — SIM Akreditasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd4f4b60cf435c35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1E40AF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-subtle': '#DCFCE7',
+        'on-success-subtle': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-subtle': '#FEF3C7',
+        'on-warning-subtle': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-subtle': '#FEE2E2',
+        'on-danger-subtle': '#991B1B',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-subtle': '#E0F2FE',
+        'on-info-subtle': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'topbar': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-text-primary/40 z-30 lg:hidden"></div>
+
+  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[260px] min-h-screen bg-surface border-r border-border flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+    <div>
+      <div class="h-topbar px-gutter-lg border-b border-border flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">school</span></div>
+        <div><div class="font-headline text-headline-sm text-text-primary leading-tight">SIM Akreditasi</div><div class="font-label text-label-sm text-text-secondary">Teknik Informatika</div></div>
+      </div>
+      <nav class="p-gutter-md flex flex-col gap-1" aria-label="Navigasi Utama">
+        <a href="../scr-02-dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a>
+        <a href="../scr-04-manajemen-instrumen/ManajemenInstrumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-subtle text-on-primary-subtle font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Instrumen Akreditasi</span></a>
+        <a href="../scr-05-kriteria-indikator/KriteriaIndikator.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">account_tree</span><span>Kriteria dan Indikator</span></a>
+        <a href="../scr-06-manajemen-dokumen/ManajemenDokumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">folder_open</span><span>Dokumen Akreditasi</span></a>
+        <a href="../scr-07-upload-dokumen/UploadDokumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">upload_file</span><span>Upload Dokumen</span></a>
+        <a href="../scr-08-pemeriksaan-awal/PemeriksaanAwal.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">rule</span><span>Pemeriksaan Awal</span></a>
+        <a href="../scr-09-validasi-akhir/ValidasiAkhir.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">verified</span><span>Validasi Akhir</span></a>
+        <a href="../scr-10-monitoring-kelengkapan/MonitoringKelengkapan.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">monitoring</span><span>Monitoring Kelengkapan</span></a>
+        <a href="../scr-11-laporan-akreditasi/LaporanAkreditasi.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">description</span><span>Laporan</span></a>
+        <a href="../scr-12-audit-trail/AuditTrail.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">history</span><span>Audit Trail</span></a>
+        <a href="../scr-03-manajemen-pengguna/ManajemenPengguna.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">group</span><span>Manajemen Pengguna</span></a>
+      </nav>
+    </div>
+    <div class="p-gutter-md border-t border-border">
+      <div class="p-3 rounded bg-background border border-border">
+        <p class="font-label text-label-sm text-text-secondary">Konfigurasi Dinamis</p>
+        <p class="font-label text-label-sm text-text-primary mt-0.5">Arsip Lunak (Soft Archive)</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-topbar bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="menu-toggle" type="button" class="lg:hidden p-2 rounded hover:bg-surface-muted text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[22px]">menu</span></button>
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-text-secondary">
+            <a href="../scr-02-dashboard/Dashboard.html" class="hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Dashboard</a><span>/</span><span class="text-text-primary">Instrumen Akreditasi</span>
+          </nav>
+          <h1 class="font-headline text-headline-md text-text-primary">Manajemen Instrumen Akreditasi</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../scr-01-login/Login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border hover:bg-surface-muted font-label text-label-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]">logout</span><span>Keluar</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-text-secondary">Kelola versi instrumen yang dapat dikonfigurasi secara dinamis tanpa memutus keterkaitan dokumen periode lampau.</p>
+        <button id="btn-new-inst" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]">add</span><span>Buat Versi Instrumen</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Instrument Version List -->
+        <div class="lg:col-span-2 bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-muted border-b border-border">
+                <tr>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Versi Instrumen</th>
+                  <th class="px-gutter-md py-3 text-right font-label text-label-sm text-on-surface-muted uppercase">Tahun</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Status</th>
+                  <th class="px-gutter-md py-3 text-right font-label text-label-sm text-on-surface-muted uppercase">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="bg-primary-subtle/40 hover:bg-background cursor-pointer" onclick="showInstDetail(&#39;IAPS 2.1 — Program Sarjana TI (Konfigurasi Aktif)&#39;, &#39;2025&#39;, &#39;Aktif&#39;, &#39;Struktur dapat dikonfigurasi: 6 Kriteria Utama + Suplemen Teknik Informatika (55 kebutuhan dokumen contoh).&#39;)">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="font-label text-label-lg text-text-primary">IAPS 2.1 — Program Sarjana TI</div>
+                    <div class="font-mono text-mono-sm text-text-secondary">VER-2025-01</div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right font-body text-body-md text-text-primary tabular-nums">2025</td>
+                  <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                  <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="event.stopPropagation(); document.getElementById(&#39;inst-modal&#39;).showModal()" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+                    <button type="button" onclick="event.stopPropagation(); document.getElementById(&#39;archive-dialog&#39;).showModal()" class="rounded font-label text-label-sm text-text-secondary hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Arsipkan</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-background cursor-pointer" onclick="showInstDetail(&#39;Instrumen Perolehan Status Terakreditasi S1&#39;, &#39;2024&#39;, &#39;Arsip&#39;, &#39;Versi arsip untuk dokumen historis periode 2024. Tidak dihitung pada dashboard periode aktif.&#39;)">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="font-label text-label-lg text-text-primary">Instrumen Perolehan Terakreditasi S1</div>
+                    <div class="font-mono text-mono-sm text-text-secondary">VER-2024-02</div>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right font-body text-body-md text-text-primary tabular-nums">2024</td>
+                  <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm whitespace-nowrap">Arsip</span></td>
+                  <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="event.stopPropagation(); document.getElementById(&#39;inst-modal&#39;).showModal()" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Instrument Detail Panel -->
+        <aside class="bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-text-primary">Detail Instrumen</h2>
+            <span id="det-badge" class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
+            <div>
+              <span class="font-label text-label-sm text-text-secondary">Nama Versi</span>
+              <p id="det-name" class="font-label text-label-lg text-text-primary mt-0.5 text-balance">IAPS 2.1 — Program Sarjana TI (Konfigurasi Aktif)</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-text-secondary">Tahun Berlaku</span>
+              <p id="det-year" class="font-body text-body-md text-text-primary mt-0.5 tabular-nums">2025</p>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-text-secondary">Keterangan Konfigurasi</span>
+              <p id="det-desc" class="font-body text-body-md text-text-secondary mt-0.5 text-pretty">Struktur dapat dikonfigurasi: 6 Kriteria Utama + Suplemen Teknik Informatika (55 kebutuhan dokumen contoh).</p>
+            </div>
+          </div>
+          <a href="../scr-05-kriteria-indikator/KriteriaIndikator.html" class="mt-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary-subtle text-on-primary-subtle hover:bg-primary hover:text-on-primary font-label text-label-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]">account_tree</span>
+            <span>Kelola Kriteria &amp; Indikator</span>
+          </a>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create/Edit Instrument Modal -->
+  <dialog id="inst-modal" class="w-full max-w-lg rounded-lg border border-border bg-surface p-0 shadow-lg backdrop:bg-text-primary/50">
+    <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+      <h2 class="font-headline text-headline-md text-text-primary">Konfigurasi Versi Instrumen</h2>
+      <button type="button" onclick="document.getElementById(&#39;inst-modal&#39;).close()" class="p-1 rounded hover:bg-surface-muted text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form method="dialog" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Nama Versi Instrumen</label>
+        <input type="text" required value="IAPS 2.1 — Program Sarjana TI" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Tahun Berlaku</label>
+        <input type="number" required value="2025" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary tabular-nums">
+      </div>
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Deskripsi</label>
+        <textarea rows="3" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary">Instrumen konseptual dapat dikonfigurasi untuk pengelolaan dokumen internal.</textarea>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;inst-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Batal</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover font-label text-label-lg text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Simpan Instrumen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="archive-dialog" role="alertdialog" class="w-full max-w-md rounded-lg border border-border bg-surface p-gutter-lg shadow-lg backdrop:bg-text-primary/50">
+    <h2 class="font-headline text-headline-md text-text-primary">Arsipkan Versi Instrumen?</h2>
+    <p class="font-body text-body-md text-text-secondary mt-2">Pengarsipan lunak tidak memutus keterkaitan dokumen historis, namun mengeluarkan versi ini dari perhitungan dashboard periode aktif.</p>
+    <div class="flex justify-end gap-gutter-sm mt-gutter-lg">
+      <button type="button" onclick="document.getElementById(&#39;archive-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Batal</button>
+      <button type="button" onclick="document.getElementById(&#39;archive-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-warning text-on-warning font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Arsipkan Versi</button>
+    </div>
+  </dialog>
+
+  <script>
+    function showInstDetail(name, year, status, desc) {
+      document.getElementById('det-name').textContent = name;
+      document.getElementById('det-year').textContent = year;
+      document.getElementById('det-desc').textContent = desc;
+      const b = document.getElementById('det-badge');
+      b.textContent = status;
+      b.className = status === 'Aktif'
+        ? 'px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap'
+        : 'px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm whitespace-nowrap';
+    }
+    document.getElementById('btn-new-inst').addEventListener('click', () => document.getElementById('inst-modal').showModal());
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('menu-toggle').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+    backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+  </script>
+
+
+</body></html>

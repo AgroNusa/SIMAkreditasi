@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Dokumen Akreditasi — SIM Akreditasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd4f4b60cf435c35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1E40AF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-subtle': '#DCFCE7',
+        'on-success-subtle': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-subtle': '#FEF3C7',
+        'on-warning-subtle': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-subtle': '#FEE2E2',
+        'on-danger-subtle': '#991B1B',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-subtle': '#E0F2FE',
+        'on-info-subtle': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'topbar': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-text-primary/40 z-30 lg:hidden"></div>
+
+  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[260px] min-h-screen bg-surface border-r border-border flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+    <div>
+      <div class="h-topbar px-gutter-lg border-b border-border flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">school</span></div>
+        <div><div class="font-headline text-headline-sm text-text-primary leading-tight">SIM Akreditasi</div><div class="font-label text-label-sm text-text-secondary">Teknik Informatika</div></div>
+      </div>
+      <nav class="p-gutter-md flex flex-col gap-1" aria-label="Navigasi Utama">
+        <a href="../scr-02-dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+        <a href="../scr-04-manajemen-instrumen/ManajemenInstrumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span><span>Instrumen Akreditasi</span></a>
+        <a href="../scr-05-kriteria-indikator/KriteriaIndikator.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_tree</span><span>Kriteria dan Indikator</span></a>
+        <a href="../scr-06-manajemen-dokumen/ManajemenDokumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-subtle text-on-primary-subtle font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Dokumen Akreditasi</span></a>
+        <a href="../scr-07-upload-dokumen/UploadDokumen.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span><span>Upload Dokumen</span></a>
+        <a href="../scr-08-pemeriksaan-awal/PemeriksaanAwal.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">rule</span><span>Pemeriksaan Awal</span></a>
+        <a href="../scr-09-validasi-akhir/ValidasiAkhir.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span><span>Validasi Akhir</span></a>
+        <a href="../scr-10-monitoring-kelengkapan/MonitoringKelengkapan.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span><span>Monitoring Kelengkapan</span></a>
+        <a href="../scr-11-laporan-akreditasi/LaporanAkreditasi.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span><span>Laporan</span></a>
+        <a href="../scr-12-audit-trail/AuditTrail.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span><span>Audit Trail</span></a>
+        <a href="../scr-03-manajemen-pengguna/ManajemenPengguna.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span><span>Manajemen Pengguna</span></a>
+      </nav>
+    </div>
+    <div class="p-gutter-md border-t border-border">
+      <div class="p-3 rounded bg-background border border-border">
+        <p class="font-label text-label-sm text-text-secondary">Akses Berkas Aman</p>
+        <p class="font-label text-label-sm text-text-primary mt-0.5">Signed URL Privat</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-topbar bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="menu-toggle" type="button" class="lg:hidden p-2 rounded hover:bg-surface-muted text-text-secondary" aria-label="Buka menu navigasi"><span class="material-symbols-outlined text-[22px]">menu</span></button>
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-text-secondary">
+            <a href="../scr-02-dashboard/Dashboard.html" class="hover:text-text-primary">Dashboard</a><span>/</span><span class="text-text-primary">Dokumen Akreditasi</span>
+          </nav>
+          <h1 class="font-headline text-headline-md text-text-primary">Manajemen Dokumen Akreditasi</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../scr-07-upload-dokumen/UploadDokumen.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span><span>Unggah Dokumen</span>
+        </a>
+        <a href="../scr-01-login/Login.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border hover:bg-surface-muted font-label text-label-sm text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span><span>Keluar</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Search & 5 Filters -->
+      <div class="bg-surface border border-border rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2">search</span>
+          <input id="doc-search" type="search" placeholder="Cari judul dokumen atau kata kunci..." class="w-full pl-9 rounded border-border bg-surface text-text-primary font-body text-body-md focus:border-primary focus:ring-primary">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <select id="f-kriteria" aria-label="Filter kriteria" class="rounded border-border font-body text-body-md">
+            <option value>Semua Kriteria</option>
+            <option value="C.1">C.1 Budaya Mutu</option>
+            <option value="C.2">C.2 Relevansi Pendidikan</option>
+            <option value="C.3">C.3 Relevansi Penelitian</option>
+          </select>
+          <select id="f-indikator" aria-label="Filter indikator" class="rounded border-border font-body text-body-md">
+            <option value>Semua Indikator</option>
+            <option value="2.B.1">2.B.1 Kurikulum OBE</option>
+            <option value="2.D.1">2.D.1 Tracer Study</option>
+            <option value="3.C.2">3.C.2 Publikasi</option>
+          </select>
+          <select id="f-periode" aria-label="Filter periode pelaporan" class="rounded border-border font-body text-body-md">
+            <option value>Semua Periode</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+          <select id="f-status" aria-label="Filter status validasi" class="rounded border-border font-body text-body-md">
+            <option value>Semua Status</option>
+            <option value="Belum Tersedia">Belum Tersedia</option>
+            <option value="Menunggu Pemeriksaan">Menunggu Pemeriksaan</option>
+            <option value="Perlu Revisi">Perlu Revisi</option>
+            <option value="Lulus Pemeriksaan Awal">Lulus Pemeriksaan Awal</option>
+            <option value="Tervalidasi">Tervalidasi</option>
+          </select>
+          <select id="f-pic" aria-label="Filter penanggung jawab" class="rounded border-border font-body text-body-md">
+            <option value>Semua PIC</option>
+            <option value="Hendra Wijaya">Hendra Wijaya, M.Cs.</option>
+            <option value="Siti Rahmawati">Siti Rahmawati, M.T.</option>
+            <option value="Dewi Lestari">Dewi Lestari, M.Kom.</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-border">
+              <tr>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Nama Dokumen</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Kriteria</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Indikator</th>
+                <th class="px-gutter-md py-3 text-right font-label text-label-sm text-on-surface-muted uppercase">Periode</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Penanggung Jawab</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Status</th>
+                <th class="px-gutter-md py-3 text-right font-label text-label-sm text-on-surface-muted uppercase">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="doc-tbody" class="divide-y divide-border">
+              <tr data-k="C.2" data-i="2.B.1" data-p="2026" data-s="Tervalidasi" data-pic="Hendra Wijaya" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">SK Penetapan Kurikulum OBE 2025.pdf</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">C.2</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">2.B.1</td>
+                <td class="px-gutter-md py-3.5 text-right font-body text-body-md text-text-secondary tabular-nums">2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">Hendra Wijaya, M.Cs.</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Tervalidasi</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" onclick="openPreview(&#39;SK Penetapan Kurikulum OBE 2025.pdf&#39;, &#39;Tervalidasi&#39;, true)" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Pratinjau</button>
+                  <button type="button" class="rounded font-label text-label-sm text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Unduh</button>
+                  <span class="font-label text-label-sm text-text-secondary">Terkunci</span>
+                </td>
+              </tr>
+              <tr data-k="C.2" data-i="2.D.1" data-p="2026" data-s="Lulus Pemeriksaan Awal" data-pic="Hendra Wijaya" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Laporan Tracer Study Lulusan 2025.pdf</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">C.2</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">2.D.1</td>
+                <td class="px-gutter-md py-3.5 text-right font-body text-body-md text-text-secondary tabular-nums">2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">Hendra Wijaya, M.Cs.</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-info-subtle text-on-info-subtle font-label text-label-sm whitespace-nowrap">Lulus Pemeriksaan Awal</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" onclick="openPreview(&#39;Laporan Tracer Study Lulusan 2025.pdf&#39;, &#39;Lulus Pemeriksaan Awal&#39;, false)" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Pratinjau</button>
+                  <button type="button" class="rounded font-label text-label-sm text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Unduh</button>
+                  <button type="button" onclick="document.getElementById(&#39;edit-meta-modal&#39;).showModal()" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+                </td>
+              </tr>
+              <tr data-k="C.3" data-i="3.C.2" data-p="2026" data-s="Perlu Revisi" data-pic="Dewi Lestari" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Rekap Publikasi Jurnal Terindeks 2025.pdf</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">C.3</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">3.C.2</td>
+                <td class="px-gutter-md py-3.5 text-right font-body text-body-md text-text-secondary tabular-nums">2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-text-secondary">Dewi Lestari, M.Kom.</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-warning-subtle text-on-warning-subtle font-label text-label-sm whitespace-nowrap">Perlu Revisi</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" onclick="openPreview(&#39;Rekap Publikasi Jurnal Terindeks 2025.pdf&#39;, &#39;Perlu Revisi&#39;, false)" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Pratinjau</button>
+                  <button type="button" class="rounded font-label text-label-sm text-text-secondary hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Unduh</button>
+                  <button type="button" onclick="document.getElementById(&#39;edit-meta-modal&#39;).showModal()" class="rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Document Preview Drawer/Modal -->
+  <dialog id="preview-modal" class="w-full max-w-2xl rounded-lg border border-border bg-surface p-0 shadow-lg backdrop:bg-text-primary/50">
+    <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+      <div>
+        <h2 id="prev-title" class="font-headline text-headline-md text-text-primary">Pratinjau Dokumen</h2>
+        <span id="prev-status" class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm">Tervalidasi</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;preview-modal&#39;).close()" class="p-1 rounded hover:bg-surface-muted text-text-secondary"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div id="prev-lock-banner" hidden class="p-3 rounded bg-warning-subtle text-on-warning-subtle font-label text-label-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">lock</span>
+        <span>Dokumen berstatus Tervalidasi bersifat terkunci (read-only) untuk menjaga keutuhan bukti akreditasi.</span>
+      </div>
+      <div class="h-64 rounded-md border border-border bg-background flex flex-col items-center justify-center text-center p-gutter-lg">
+        <span class="material-symbols-outlined text-[48px] text-primary">picture_as_pdf</span>
+        <p class="font-label text-label-lg text-text-primary mt-2">Pratinjau Berkas Aman (Signed URL)</p>
+        <p class="font-body text-body-md text-text-secondary mt-1">Simulasi pratinjau dokumen PDF terotorisasi di dalam ruang kerja internal.</p>
+      </div>
+      <div class="flex justify-end gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;preview-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg">Tutup</button>
+        <button type="button" class="px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg">Unduh Berkas</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="edit-meta-modal" class="w-full max-w-lg rounded-lg border border-border bg-surface p-0 shadow-lg backdrop:bg-text-primary/50">
+    <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+      <h2 class="font-headline text-headline-md text-text-primary">Perbarui Metadata Dokumen</h2>
+      <button type="button" onclick="document.getElementById(&#39;edit-meta-modal&#39;).close()" class="p-1 rounded hover:bg-surface-muted"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form method="dialog" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div><label class="block font-label text-label-lg mb-1">Judul Dokumen</label><input type="text" value="Laporan Tracer Study Lulusan 2025" class="w-full rounded border-border font-body text-body-md"></div>
+      <div><label class="block font-label text-label-lg mb-1">Periode Pelaporan</label><select class="w-full rounded border-border font-body text-body-md"><option>2026</option><option>2025</option></select></div>
+      <div><label class="block font-label text-label-lg mb-1">Kata Kunci</label><input type="text" value="tracer study, lulusan, masa tunggu" class="w-full rounded border-border font-body text-body-md"></div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;edit-meta-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg">Batal</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg">Simpan Metadata</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    function openPreview(title, status, locked) {
+      document.getElementById('prev-title').textContent = title;
+      const statusEl = document.getElementById('prev-status');
+      statusEl.textContent = status;
+      const badgeTone = status === 'Tervalidasi'
+        ? 'bg-success-subtle text-on-success-subtle'
+        : status === 'Perlu Revisi'
+          ? 'bg-warning-subtle text-on-warning-subtle'
+          : 'bg-info-subtle text-on-info-subtle';
+      statusEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full font-label text-label-sm whitespace-nowrap ' + badgeTone;
+      document.getElementById('prev-lock-banner').hidden = !locked;
+      document.getElementById('preview-modal').showModal();
+    }
+    const filters = ['doc-search', 'f-kriteria', 'f-indikator', 'f-periode', 'f-status', 'f-pic'];
+    filters.forEach(id => document.getElementById(id).addEventListener('input', applyFilters));
+    function applyFilters() {
+      const q = document.getElementById('doc-search').value.toLowerCase();
+      const k = document.getElementById('f-kriteria').value;
+      const i = document.getElementById('f-indikator').value;
+      const p = document.getElementById('f-periode').value;
+      const s = document.getElementById('f-status').value;
+      const pic = document.getElementById('f-pic').value;
+      document.querySelectorAll('#doc-tbody tr').forEach(tr => {
+        const ok = tr.textContent.toLowerCase().includes(q)
+          && (!k || tr.dataset.k === k)
+          && (!i || tr.dataset.i === i)
+          && (!p || tr.dataset.p === p)
+          && (!s || tr.dataset.s === s)
+          && (!pic || tr.dataset.pic === pic);
+        tr.hidden = !ok;
+      });
+    }
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('menu-toggle').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+    backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+  </script>
+
+
+</body></html>

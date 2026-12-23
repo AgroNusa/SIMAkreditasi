@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public workspace profile for an authenticated user (non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Admin Prodi", "Tim Akreditasi", "Dosen/Staff", "Viewer/Pimpinan"] },
+        "status": { "type": "string", "enum": ["Aktif", "Nonaktif"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "workspaceId", "displayName", "initials", "unit", "role", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII record isolated in subcollection per user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "ManagedStaffUser": {
+      "title": "ManagedStaffUser",
+      "description": "Institutional staff directory managed exclusively by Super Admin / Admin Prodi.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160 },
+        "unit": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Admin Prodi", "Tim Akreditasi", "Dosen/Staff", "Viewer/Pimpinan"] },
+        "status": { "type": "string", "enum": ["Aktif", "Nonaktif"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "fullName", "email", "unit", "role", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AccreditationInstrument": {
+      "title": "AccreditationInstrument",
+      "description": "Configurable LAM INFOKOM accreditation instrument version.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-\\.]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "status": { "type": "string", "enum": ["Aktif", "Arsip"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "code", "name", "year", "status", "description", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Criterion": {
+      "title": "Criterion",
+      "description": "Top-level accreditation criterion linked to an instrument version.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "instrumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "order": { "type": "number" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "instrumentId", "code", "name", "order", "ownerId", "createdAt", "updatedAt"]
+    },
+    "DocumentRequirement": {
+      "title": "DocumentRequirement",
+      "description": "Indicator and document requirement with assigned PIC and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "instrumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "criterionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "criterionCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "indicatorCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "indicatorTitle": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "mandatory": { "type": "string", "enum": ["Wajib", "Opsional"] },
+        "period": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "picName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Belum Tersedia", "Menunggu Pemeriksaan", "Perlu Revisi", "Lulus Pemeriksaan Awal", "Tervalidasi"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "instrumentId", "criterionId", "criterionCode", "indicatorCode", "indicatorTitle", "title", "mandatory", "period", "picName", "status", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AccreditationDocument": {
+      "title": "AccreditationDocument",
+      "description": "Uploaded accreditation evidence document with two-stage validation workflow.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "fileName": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "fileType": { "type": "string", "enum": ["PDF", "DOCX", "XLSX"] },
+        "fileSizeKb": { "type": "number" },
+        "instrumentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "criterionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "criterionCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "indicatorCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "requirementId": { "type": "string", "maxLength": 128 },
+        "period": { "type": "string", "minLength": 4, "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "picName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "keywords": { "type": "string", "maxLength": 240 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["Belum Tersedia", "Menunggu Pemeriksaan", "Perlu Revisi", "Lulus Pemeriksaan Awal", "Tervalidasi"] },
+        "isLocked": { "type": "boolean" },
+        "initialReviewerName": { "type": "string", "maxLength": 120 },
+        "initialReviewNote": { "type": "string", "maxLength": 600 },
+        "initialReviewedAt": { "type": "string", "maxLength": 64 },
+        "finalValidatorName": { "type": "string", "maxLength": 120 },
+        "finalValidationNote": { "type": "string", "maxLength": 600 },
+        "finalValidatedAt": { "type": "string", "maxLength": 64 },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "title", "fileName", "fileType", "fileSizeKb", "instrumentId", "criterionId", "criterionCode", "indicatorCode", "requirementId", "period", "picName", "keywords", "notes", "status", "isLocked", "initialReviewerName", "initialReviewNote", "initialReviewedAt", "finalValidatorName", "finalValidationNote", "finalValidatedAt", "uploadedByUid", "uploadedByName", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable append-only activity audit record.",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string", "enum": ["ti-lam-infokom"] },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["Super Admin", "Admin Prodi", "Tim Akreditasi", "Dosen/Staff", "Viewer/Pimpinan"] },
+        "actionType": { "type": "string", "enum": ["Validasi Akhir", "Pemeriksaan Awal", "Unggah Dokumen", "Minta Revisi", "Kelola Pengguna", "Pembaruan Metadata", "Kelola Instrumen"] },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "dateStr": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "actorUid", "actorName", "actorRole", "actionType", "targetName", "description", "dateStr", "createdAt"]
+    },
+    "WorkspaceSentinel": {
+      "title": "WorkspaceSentinel",
+      "description": "One-time demo seed guard sentinel document.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public non-PII user profiles and RBAC role assignments."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private email PII for each authenticated user."
+    },
+    "/app_users/{staffId}": {
+      "schema": { "$ref": "#/entities/ManagedStaffUser" },
+      "description": "Managed institutional users table (Admin-only read/write to protect PII)."
+    },
+    "/instruments/{instrumentId}": {
+      "schema": { "$ref": "#/entities/AccreditationInstrument" },
+      "description": "Accreditation instrument versions."
+    },
+    "/criteria/{criterionId}": {
+      "schema": { "$ref": "#/entities/Criterion" },
+      "description": "Hierarchical accreditation criteria per instrument."
+    },
+    "/requirements/{requirementId}": {
+      "schema": { "$ref": "#/entities/DocumentRequirement" },
+      "description": "Indicators and document requirements per criterion."
+    },
+    "/documents/{documentId}": {
+      "schema": { "$ref": "#/entities/AccreditationDocument" },
+      "description": "Accreditation documents and two-stage validation metadata."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable append-only activity log."
+    },
+    "/workspace_meta/seed_status": {
+      "schema": { "$ref": "#/entities/WorkspaceSentinel" },
+      "description": "One-time workspace seeding sentinel."
+    }
+  }
+}

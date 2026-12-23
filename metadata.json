@@ -1,0 +1,6 @@
+{
+  "name": "SIM Akreditasi — LAM INFOKOM",
+  "description": "Sistem Informasi Manajemen Akreditasi LAM INFOKOM Program Studi Teknik Informatika dengan pengelolaan instrumen, kriteria, dokumen, validasi berjenjang, monitoring kelengkapan, laporan, dan audit trail.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

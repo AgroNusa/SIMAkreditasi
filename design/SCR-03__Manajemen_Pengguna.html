@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Pengguna — SIM Akreditasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd4f4b60cf435c35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1E40AF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-subtle': '#DCFCE7',
+        'on-success-subtle': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-subtle': '#FEF3C7',
+        'on-warning-subtle': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-subtle': '#FEE2E2',
+        'on-danger-subtle': '#991B1B',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-subtle': '#E0F2FE',
+        'on-info-subtle': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'topbar': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-text-primary/40 z-30 lg:hidden"></div>
+
+  <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-[260px] min-h-screen bg-surface border-r border-border flex flex-col justify-between -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter shrink-0">
+    <div>
+      <div class="h-topbar px-gutter-lg border-b border-border flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-sm text-text-primary leading-tight">SIM Akreditasi</div>
+          <div class="font-label text-label-sm text-text-secondary">Teknik Informatika</div>
+        </div>
+      </div>
+      <nav class="p-gutter-md flex flex-col gap-1" aria-label="Navigasi Utama">
+        <a href="../scr-02-dashboard/Dashboard.html" data-nav="dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a>
+        <a href="../scr-04-manajemen-instrumen/ManajemenInstrumen.html" data-nav="instrumen" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">fact_check</span><span>Instrumen Akreditasi</span></a>
+        <a href="../scr-05-kriteria-indikator/KriteriaIndikator.html" data-nav="kriteria" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">account_tree</span><span>Kriteria dan Indikator</span></a>
+        <a href="../scr-06-manajemen-dokumen/ManajemenDokumen.html" data-nav="dokumen" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">folder_open</span><span>Dokumen Akreditasi</span></a>
+        <a href="../scr-07-upload-dokumen/UploadDokumen.html" data-nav="upload" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">upload_file</span><span>Upload Dokumen</span></a>
+        <a href="../scr-08-pemeriksaan-awal/PemeriksaanAwal.html" data-nav="pemeriksaan" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">rule</span><span>Pemeriksaan Awal</span></a>
+        <a href="../scr-09-validasi-akhir/ValidasiAkhir.html" data-nav="validasi" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">verified</span><span>Validasi Akhir</span></a>
+        <a href="../scr-10-monitoring-kelengkapan/MonitoringKelengkapan.html" data-nav="monitoring" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">monitoring</span><span>Monitoring Kelengkapan</span></a>
+        <a href="../scr-11-laporan-akreditasi/LaporanAkreditasi.html" data-nav="laporan" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">description</span><span>Laporan</span></a>
+        <a href="../scr-12-audit-trail/AuditTrail.html" data-nav="audit" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-text-secondary hover:bg-surface-muted hover:text-text-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">history</span><span>Audit Trail</span></a>
+        <a href="../scr-03-manajemen-pengguna/ManajemenPengguna.html" data-nav="pengguna" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-subtle text-on-primary-subtle font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]">group</span><span>Manajemen Pengguna</span></a>
+      </nav>
+    </div>
+    <div class="p-gutter-md border-t border-border">
+      <div class="p-3 rounded bg-background border border-border">
+        <p class="font-label text-label-sm text-text-secondary">Data Simulasi Prototipe</p>
+        <p class="font-label text-label-sm text-text-primary mt-0.5">RBAC: 5 Peran Baku</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="h-topbar bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="menu-toggle" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2 rounded hover:bg-surface-muted text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+        <div>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-label text-label-sm text-text-secondary">
+            <a href="../scr-02-dashboard/Dashboard.html" class="hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Dashboard</a>
+            <span>/</span>
+            <span class="text-text-primary">Manajemen Pengguna</span>
+          </nav>
+          <h1 class="font-headline text-headline-md text-text-primary">Manajemen Pengguna &amp; Hak Akses</h1>
+        </div>
+      </div>
+      <div class="relative">
+        <button id="profile-btn" type="button" class="flex items-center gap-gutter-sm px-3 py-1.5 rounded hover:bg-surface-muted border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div class="w-7 h-7 rounded-full bg-primary-subtle text-on-primary-subtle flex items-center justify-center font-label text-label-sm">AP</div>
+          <div class="hidden sm:block text-left">
+            <div id="topbar-user-name" class="font-label text-label-sm text-text-primary leading-tight">Andi Pratama, S.Kom.</div>
+            <div id="topbar-user-role" class="font-label text-label-sm text-primary leading-tight">Super Admin</div>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-text-secondary">expand_more</span>
+        </button>
+        <div id="profile-dropdown" hidden class="absolute right-0 mt-2 w-60 bg-surface border border-border rounded-md shadow-md p-2 z-30">
+          <button type="button" data-switch-role="Super Admin" class="w-full text-left px-3 py-1.5 rounded hover:bg-surface-muted font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Super Admin</button>
+          <button type="button" data-switch-role="Admin Prodi" class="w-full text-left px-3 py-1.5 rounded hover:bg-surface-muted font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Admin Prodi</button>
+          <button type="button" data-switch-role="Tim Akreditasi" class="w-full text-left px-3 py-1.5 rounded hover:bg-surface-muted font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Tim Akreditasi</button>
+          <button type="button" data-switch-role="Dosen/Staff" class="w-full text-left px-3 py-1.5 rounded hover:bg-surface-muted font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Dosen/Staff</button>
+          <button type="button" data-switch-role="Viewer/Pimpinan" class="w-full text-left px-3 py-1.5 rounded hover:bg-surface-muted font-body text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Viewer/Pimpinan</button>
+          <div class="border-t border-border mt-1 pt-1">
+            <a href="../scr-01-login/Login.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded hover:bg-danger-subtle text-danger font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]">logout</span><span>Keluar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+      <!-- Toolbar -->
+      <div class="bg-surface border border-border rounded-md p-gutter-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm flex-1">
+          <div class="relative flex-1 max-w-sm">
+            <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 top-1/2 -translate-y-1/2">search</span>
+            <input id="user-search" type="search" placeholder="Cari nama atau email pengguna..." class="w-full pl-9 rounded border-border bg-surface text-text-primary font-body text-body-md focus:border-primary focus:ring-primary">
+          </div>
+          <select id="role-filter" aria-label="Filter peran pengguna" class="rounded border-border bg-surface text-text-primary font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value>Semua Peran</option>
+            <option value="Super Admin">Super Admin</option>
+            <option value="Admin Prodi">Admin Prodi</option>
+            <option value="Tim Akreditasi">Tim Akreditasi</option>
+            <option value="Dosen/Staff">Dosen/Staff</option>
+            <option value="Viewer/Pimpinan">Viewer/Pimpinan</option>
+          </select>
+        </div>
+        <button id="add-user-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]">person_add</span>
+          <span>Tambah Pengguna</span>
+        </button>
+      </div>
+
+      <!-- User Table -->
+      <div class="bg-surface border border-border rounded-md shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-border">
+              <tr>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Nama Lengkap</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Email Institusi</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Unit / Jabatan</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Peran RBAC</th>
+                <th class="px-gutter-md py-3 font-label text-label-sm text-on-surface-muted uppercase">Status Akun</th>
+                <th class="px-gutter-md py-3 text-right font-label text-label-sm text-on-surface-muted uppercase">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="user-tbody" class="divide-y divide-border">
+              <tr data-role="Super Admin" data-name="andi pratama andi@informatika.ac.id" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Andi Pratama, S.Kom.</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">andi@informatika.ac.id</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Administrator Sistem Prodi</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-primary-subtle text-on-primary-subtle font-label text-label-sm whitespace-nowrap">Super Admin</span></td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" class="edit-user-btn rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Andi Pratama, S.Kom." data-urole="Super Admin">Edit</button>
+                  <button type="button" class="deact-user-btn rounded font-label text-label-sm text-danger hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Andi Pratama, S.Kom.">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr data-role="Admin Prodi" data-name="budi santoso kaprodi@informatika.ac.id" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Dr. Budi Santoso, M.Kom.</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">kaprodi@informatika.ac.id</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Ketua Program Studi TI</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-info-subtle text-on-info-subtle font-label text-label-sm whitespace-nowrap">Admin Prodi</span></td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" class="edit-user-btn rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Dr. Budi Santoso, M.Kom." data-urole="Admin Prodi">Edit</button>
+                  <button type="button" class="deact-user-btn rounded font-label text-label-sm text-danger hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Dr. Budi Santoso, M.Kom.">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr data-role="Tim Akreditasi" data-name="siti rahmawati siti@informatika.ac.id" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Siti Rahmawati, M.T.</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">siti@informatika.ac.id</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Koordinator Gugus Mutu</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-warning-subtle text-on-warning-subtle font-label text-label-sm whitespace-nowrap">Tim Akreditasi</span></td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" class="edit-user-btn rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Siti Rahmawati, M.T." data-urole="Tim Akreditasi">Edit</button>
+                  <button type="button" class="deact-user-btn rounded font-label text-label-sm text-danger hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Siti Rahmawati, M.T.">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr data-role="Dosen/Staff" data-name="hendra wijaya hendra@informatika.ac.id" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Hendra Wijaya, M.Cs.</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">hendra@informatika.ac.id</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Dosen Tetap Prodi TI</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm whitespace-nowrap">Dosen/Staff</span></td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" class="edit-user-btn rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Hendra Wijaya, M.Cs." data-urole="Dosen/Staff">Edit</button>
+                  <button type="button" class="deact-user-btn rounded font-label text-label-sm text-danger hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Hendra Wijaya, M.Cs.">Nonaktifkan</button>
+                </td>
+              </tr>
+              <tr data-role="Viewer/Pimpinan" data-name="ratna dewi dekan@informatika.ac.id" class="hover:bg-background">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-text-primary">Prof. Dr. Ratna Dewi</td>
+                <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-text-secondary">dekan@informatika.ac.id</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Dekan Fakultas Ilmu Komputer</td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-surface-muted text-on-surface-muted font-label text-label-sm whitespace-nowrap">Viewer/Pimpinan</span></td>
+                <td class="px-gutter-md py-3.5"><span class="px-2.5 py-1 rounded-full bg-success-subtle text-on-success-subtle font-label text-label-sm whitespace-nowrap">Aktif</span></td>
+                <td class="px-gutter-md py-3.5 text-right space-x-2 whitespace-nowrap">
+                  <button type="button" class="edit-user-btn rounded font-label text-label-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Prof. Dr. Ratna Dewi" data-urole="Viewer/Pimpinan">Edit</button>
+                  <button type="button" class="deact-user-btn rounded font-label text-label-sm text-danger hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-user="Prof. Dr. Ratna Dewi">Nonaktifkan</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="user-empty" hidden class="p-gutter-xl text-center">
+          <span class="material-symbols-outlined text-[40px] text-text-secondary">person_off</span>
+          <p class="font-headline text-headline-sm text-text-primary mt-2">Pengguna tidak ditemukan</p>
+          <p class="font-body text-body-md text-text-secondary mt-1">Coba ubah kata kunci pencarian atau filter peran.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit/Add User Modal -->
+  <dialog id="user-modal" class="w-full max-w-lg rounded-lg border border-border bg-surface p-0 shadow-lg backdrop:bg-text-primary/50">
+    <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+      <h2 id="user-modal-title" class="font-headline text-headline-md text-text-primary">Tambah Pengguna Baru</h2>
+      <button type="button" onclick="document.getElementById(&#39;user-modal&#39;).close()" class="p-1 rounded hover:bg-surface-muted text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined">close</span></button>
+    </div>
+    <form method="dialog" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Nama Lengkap</label>
+        <input id="modal-uname" type="text" required placeholder="Contoh: Dr. Ahmad Fauzi" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Email Institusi</label>
+        <input type="email" required placeholder="nama@informatika.ac.id" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary">
+      </div>
+      <div>
+        <label class="block font-label text-label-lg text-text-primary mb-1">Peran RBAC</label>
+        <select id="modal-urole" class="w-full rounded border-border font-body text-body-md focus:border-primary focus:ring-primary">
+          <option>Super Admin</option>
+          <option>Admin Prodi</option>
+          <option>Tim Akreditasi</option>
+          <option>Dosen/Staff</option>
+          <option>Viewer/Pimpinan</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+        <button type="button" onclick="document.getElementById(&#39;user-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg text-text-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Batal</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary hover:bg-primary-hover font-label text-label-lg text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Simpan Pengguna</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-dialog" role="alertdialog" class="w-full max-w-md rounded-lg border border-border bg-surface p-0 shadow-lg backdrop:bg-text-primary/50">
+    <div class="p-gutter-lg">
+      <h2 class="font-headline text-headline-md text-text-primary">Nonaktifkan Akun Pengguna?</h2>
+      <p id="confirm-desc" class="font-body text-body-md text-text-secondary mt-2">Akun yang dinonaktifkan tidak dapat masuk ke sistem, namun riwayat dokumen dan audit trail tetap terjaga.</p>
+      <div class="flex justify-end gap-gutter-sm mt-gutter-lg">
+        <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-border font-label text-label-lg text-text-primary hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Batal</button>
+        <button type="button" onclick="document.getElementById(&#39;confirm-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-danger text-on-danger font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Nonaktifkan Akun</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const searchInput = document.getElementById('user-search');
+    const roleFilter = document.getElementById('role-filter');
+    const rows = Array.from(document.querySelectorAll('#user-tbody tr'));
+    const emptyState = document.getElementById('user-empty');
+
+    function filterUsers() {
+      const q = searchInput.value.toLowerCase();
+      const r = roleFilter.value;
+      let visible = 0;
+      rows.forEach(tr => {
+        const matchQ = tr.dataset.name.includes(q);
+        const matchR = !r || tr.dataset.role === r;
+        tr.hidden = !(matchQ && matchR);
+        if (!tr.hidden) visible++;
+      });
+      emptyState.hidden = visible > 0;
+    }
+    searchInput.addEventListener('input', filterUsers);
+    roleFilter.addEventListener('change', filterUsers);
+
+    const userModal = document.getElementById('user-modal');
+    document.getElementById('add-user-btn').addEventListener('click', () => {
+      document.getElementById('user-modal-title').textContent = 'Tambah Pengguna Baru';
+      document.getElementById('modal-uname').value = '';
+      userModal.showModal();
+    });
+    document.querySelectorAll('.edit-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('user-modal-title').textContent = 'Edit Pengguna & Peran';
+        document.getElementById('modal-uname').value = btn.dataset.user;
+        document.getElementById('modal-urole').value = btn.dataset.urole;
+        userModal.showModal();
+      });
+    });
+    document.querySelectorAll('.deact-user-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('confirm-desc').textContent = `Akun ${btn.dataset.user} akan dinonaktifkan secara lunak. Riwayat dokumen dan log audit trail tetap utuh.`;
+        document.getElementById('confirm-dialog').showModal();
+      });
+    });
+
+    const profileBtn = document.getElementById('profile-btn');
+    const profileDropdown = document.getElementById('profile-dropdown');
+    profileBtn.addEventListener('click', () => { profileDropdown.hidden = !profileDropdown.hidden; });
+    document.querySelectorAll('[data-switch-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        try { localStorage.setItem('sim_akreditasi_role', btn.dataset.switchRole); } catch (e) {}
+        window.location.reload();
+      });
+    });
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    document.getElementById('menu-toggle').addEventListener('click', () => { sidebar.classList.remove('-translate-x-full'); backdrop.hidden = false; });
+    backdrop.addEventListener('click', () => { sidebar.classList.add('-translate-x-full'); backdrop.hidden = true; });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SIM Akreditasi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cd4f4b60cf435c35===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-subtle': '#EFF6FF',
+        'on-primary-subtle': '#1E40AF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'text-primary': '#0F172A',
+        'text-secondary': '#64748B',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-subtle': '#DCFCE7',
+        'on-success-subtle': '#166534',
+        'warning': '#F59E0B',
+        'on-warning': '#0F172A',
+        'warning-subtle': '#FEF3C7',
+        'on-warning-subtle': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-subtle': '#FEE2E2',
+        'on-danger-subtle': '#991B1B',
+        'info': '#0284C7',
+        'on-info': '#131313',
+        'info-subtle': '#E0F2FE',
+        'on-info-subtle': '#075985',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'topbar': '64px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col justify-between">
+
+  <main class="flex-1 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md bg-surface border border-border rounded-lg shadow-sm p-gutter-xl">
+      <div class="flex flex-col items-center text-center mb-gutter-lg">
+        <div class="w-12 h-12 rounded-md bg-primary text-on-primary flex items-center justify-center mb-gutter-md">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-text-primary" data-design-text-token="headline-lg">SIM Akreditasi</h1>
+        <p class="font-body text-body-md text-text-secondary mt-gutter-xs text-pretty" data-design-text-token="body-md">
+          Sistem Informasi Manajemen Akreditasi LAM INFOKOM Program Studi Teknik Informatika
+        </p>
+      </div>
+
+      <div id="login-error" hidden class="mb-gutter-md p-gutter-md rounded bg-danger-subtle text-on-danger-subtle border border-danger flex items-start gap-gutter-sm" role="alert">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <span id="login-error-text" class="font-body text-body-md" data-design-text-token="body-md">Email atau kata sandi tidak valid.</span>
+      </div>
+
+      <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="email" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Email Institusi</label>
+          <input id="email" type="email" required placeholder="nama@informatika.ac.id" value="kaprodi@informatika.ac.id" class="w-full rounded border-border bg-surface text-text-primary font-body text-body-md focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="password" class="font-label text-label-lg text-text-primary" data-design-text-token="label-lg">Kata Sandi</label>
+          <div class="relative">
+            <input id="password" type="password" required placeholder="Masukkan kata sandi" value="••••••••••••" class="w-full rounded border-border bg-surface text-text-primary font-body text-body-md pr-10 focus:border-primary focus:ring-primary">
+            <button type="button" id="toggle-password" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute inset-y-0 right-0 px-3 flex items-center text-text-secondary hover:text-text-primary">
+              <span id="toggle-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <label for="demo-role" class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Simulasi Peran Pengguna (Prototipe)</label>
+          <select id="demo-role" class="w-full rounded border-border bg-surface-muted text-text-primary font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value="Admin Prodi" selected>Admin Prodi — Dr. Budi Santoso, M.Kom.</option>
+            <option value="Super Admin">Super Admin — Andi Pratama, S.Kom.</option>
+            <option value="Tim Akreditasi">Tim Akreditasi — Siti Rahmawati, M.T.</option>
+            <option value="Dosen/Staff">Dosen/Staff — Hendra Wijaya, M.Cs.</option>
+            <option value="Viewer/Pimpinan">Viewer/Pimpinan — Prof. Dr. Ratna Dewi</option>
+          </select>
+        </div>
+
+        <button id="login-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary hover:bg-primary-hover text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk ke Sistem</span>
+        </button>
+      </form>
+
+      <div class="mt-gutter-lg pt-gutter-md border-t border-border flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-[18px] text-text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <p class="font-label text-label-sm text-text-secondary text-pretty" data-design-text-token="label-sm">
+          Akses terbatas untuk pengguna internal terdaftar. Tidak tersedia registrasi publik. Hubungi Super Admin Program Studi untuk pembuatan atau pemulihan akun.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-gutter-md px-gutter-lg text-center border-t border-border bg-surface">
+    <p class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">
+      SIM Akreditasi — Alat Bantu Internal Program Studi Teknik Informatika (Bukan Platform Asesmen Resmi LAM INFOKOM)
+    </p>
+  </footer>
+
+  <script>
+    const pwInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-password');
+    const toggleIcon = document.getElementById('toggle-icon');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+    const loginErrorText = document.getElementById('login-error-text');
+    const emailInput = document.getElementById('email');
+    const roleSelect = document.getElementById('demo-role');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPw = pwInput.type === 'password';
+      pwInput.type = isPw ? 'text' : 'password';
+      toggleIcon.textContent = isPw ? 'visibility_off' : 'visibility';
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const pw = pwInput.value.trim();
+      if (!email || !email.includes('@') || !pw) {
+        loginErrorText.textContent = 'Mohon lengkapi email institusi yang valid dan kata sandi.';
+        loginError.hidden = false;
+        return;
+      }
+      loginError.hidden = true;
+      try {
+        localStorage.setItem('sim_akreditasi_role', roleSelect.value);
+      } catch (err) {}
+      loginError.className = 'mb-gutter-md p-gutter-sm rounded border border-success bg-success-subtle text-on-success-subtle flex items-center justify-between gap-gutter-sm';
+      loginError.innerHTML = '<span class="font-label text-label-sm">Otentikasi berhasil (' + roleSelect.value + ').</span><a href="../scr-02-dashboard/Dashboard.html" class="px-3 py-1 rounded bg-primary text-on-primary font-label text-label-sm shrink-0">Buka Dashboard</a>';
+      loginError.hidden = false;
+    });
+  </script>
+
+
+</body></html>
